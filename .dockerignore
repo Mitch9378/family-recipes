@@ -1,0 +1,4 @@
+.direnv/
+.git/
+_site/
+result

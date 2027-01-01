@@ -1,0 +1,29 @@
+services:
+  test:
+    build:
+      context: .
+      args:
+        COOKCLI_VERSION: "${COOKCLI_VERSION:-0.45.0}"
+    working_dir: /workspace
+    environment:
+      BASE_URL: "${BASE_URL:-/recipes/}"
+    volumes:
+      - type: bind
+        source: .
+        target: /workspace
+        read_only: true
+      - type: bind
+        source: ./_site
+        target: /site
+    command:
+      - sh
+      - -ec
+      - |
+        cd recipes
+        cook doctor validate
+        cd ..
+        sh scripts/build-site.sh /site
+        test -s /site/index.html
+        test -s "/site/recipe/Rye Bread.html"
+        test -s /site/api/static/images/rye_bread.jpg
+        grep -F "$${BASE_URL}api/static/images/rye_bread.jpg" '/site/recipe/Rye Bread.html'
