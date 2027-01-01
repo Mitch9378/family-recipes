@@ -12,8 +12,3 @@ if [ -n "${REPO_URL:-}" ]; then
 fi
 
 cook "$@"
-
-if [ -d images ]; then
-  mkdir -p "$OUTPUT_DIR/api/static/images"
-  cp -R images/. "$OUTPUT_DIR/api/static/images/"
-fi

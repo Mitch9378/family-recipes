@@ -39,20 +39,29 @@
             sha256 = release.hash;
           };
           dontUnpack = true;
+          dontConfigure = true;
+          dontBuild = true;
           nativeBuildInputs = [ pkgs.gnutar ];
           installPhase = ''
+            runHook preInstall
             mkdir -p "$out/bin"
             tar -xzf "$src" -C "$out/bin" cook
             chmod +x "$out/bin/cook"
+            runHook postInstall
           '';
           meta.mainProgram = "cook";
         };
     in
     {
-      packages = forAllSystems (system: {
-        default = cookcliFor system;
-        cookcli = cookcliFor system;
-      });
+      packages = forAllSystems (system:
+        let
+          cookcli = cookcliFor system;
+        in
+        {
+          inherit cookcli;
+          default = cookcli;
+        }
+      );
 
       devShells = forAllSystems (system: {
         default = nixpkgs.legacyPackages.${system}.mkShell {
