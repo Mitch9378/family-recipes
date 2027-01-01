@@ -17,9 +17,10 @@ RUN set -eux; \
     curl --fail --silent --show-error --location \
       "https://github.com/cooklang/cookcli/releases/download/v${COOKCLI_VERSION}/${ARCHIVE}.sha256" \
       --output /tmp/cook.tar.gz.sha256; \
-    printf '%s  %s\n' "$(cat /tmp/cook.tar.gz.sha256)" /tmp/cook.tar.gz | sha256sum --check --status; \
+    printf '%s  %s\n' "$(cat /tmp/cook.tar.gz.sha256)" /tmp/cook.tar.gz | sha256sum --check; \
     tar -xzf /tmp/cook.tar.gz -C /usr/local/bin cook; \
+    chmod 0755 /usr/local/bin/cook; \
     rm -f /tmp/cook.tar.gz /tmp/cook.tar.gz.sha256; \
     rm -rf /var/lib/apt/lists/*
 
-WORKDIR /recipes
+WORKDIR /workspace
