@@ -6,9 +6,13 @@
   variations, serving suggestions, and notes. Do not invent missing image files.
 - Keep source image files in the repository-level `images/` directory and use
   paths relative to `recipes/` in recipe image metadata.
-- Use `docker compose run --build --rm test` for local recipe validation and
-  static-site smoke tests. The test image builds from Debian Trixie and writes
-  generated output to `_site/`.
+- Run local tests only in the Docker Compose test container
+  (`docker compose run --build --rm test`) or the flake-provided Nix
+  development shell (`nix develop`). In the Nix shell, validate recipes with
+  `(cd recipes && cook doctor validate)` and build with
+  `sh scripts/build-site.sh _site`. Do not test with host-installed tools.
+- The Docker test image builds from Debian Trixie and writes generated output
+  to `_site/`.
 - Build through `sh scripts/build-site.sh` so repository-level images are
   included in the static site.
 - The Nix flake provides CookCLI for development without Docker. Keep it
